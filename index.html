@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>BoomBeat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="stylesheet" href="style_grid.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="app-header">
+
+    <h1 class="logo">
+      BOOM<span>BEAT</span>
+    </h1>
+
+  </header>
+
+  <!-- CONTROLS -->
+
+  <section class="control-panel">
+
+    <button
+      id="playBtn"
+      class="control-btn play-btn"
+      aria-label="Play Sequencer"
+    >
+      ▶ PLAY
+    </button>
+
+    <button
+      id="clearBtn"
+      class="control-btn"
+      aria-label="Clear Pattern"
+    >
+      CLEAR
+    </button>
+
+    <button
+      id="randomBtn"
+      class="control-btn"
+      aria-label="Random Pattern"
+    >
+      RANDOM
+    </button>
+
+    <!-- BPM -->
+
+    <div class="slider-container">
+
+      <div class="slider-header">
+
+        <span class="slider-label">
+          BPM
+        </span>
+
+        <span
+          id="bpmValue"
+          class="slider-value"
+        >
+          120
+        </span>
+
+      </div>
+
+      <input
+        type="range"
+        id="bpmSlider"
+        class="slider"
+        min="40"
+        max="240"
+        value="120"
+      />
+
+    </div>
+
+    <!-- VOL -->
+
+    <div class="slider-container">
+
+      <div class="slider-header">
+
+        <span class="slider-label">
+          VOL
+        </span>
+
+        <span
+          id="volValue"
+          class="slider-value"
+        >
+          10
+        </span>
+
+      </div>
+
+      <input
+        type="range"
+        id="volSlider"
+        class="slider"
+        min="0"
+        max="30"
+        value="10"
+      />
+
+    </div>
+
+  </section>
+
+  <!-- SEQUENCER -->
+
+  <main class="sequencer-wrapper">
+
+    <div
+      id="sequencer"
+      class="sequencer"
+    >
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <span>
+      BoomBeat • 8×8 Step Sequencer
+    </span>
+
+  </footer>
+
+  <!-- APP -->
+
+  <script
+    type="module"
+    src="audio_grid.js"
+  ></script>
+
+</body>
+</html>

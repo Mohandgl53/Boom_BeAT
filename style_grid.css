@@ -1,0 +1,732 @@
+/* =========================
+   RESET
+   ========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+}
+
+body{
+
+  background:#000;
+
+  color:#fff;
+
+  font-family:
+    "Space Mono",
+    monospace;
+
+  overflow:hidden;
+
+  display:flex;
+
+  flex-direction:column;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.app-header{
+
+  width:100%;
+
+  padding:20px 16px 10px;
+
+  text-align:center;
+
+  position:relative;
+}
+
+.app-header::after{
+
+  content:'';
+
+  display:block;
+
+  width:60px;
+
+  height:2px;
+
+  background:linear-gradient(90deg, transparent, #b5fc27, transparent);
+
+  margin:8px auto 0;
+
+  border-radius:999px;
+}
+
+@media (min-width:1025px){
+
+  .app-header{
+
+    padding:14px 16px 8px;
+  }
+}
+
+.logo{
+
+  font-size:30px;
+
+  letter-spacing:6px;
+
+  font-weight:700;
+
+  color:white;
+
+  text-shadow:0 0 24px rgba(181,252,39,0.18);
+}
+
+.logo span{
+
+  color:#b5fc27;
+
+  text-shadow:0 0 18px rgba(181,252,39,0.55);
+}
+
+/* =========================
+   CONTROL PANEL
+   ========================= */
+
+.control-panel{
+
+  width:100%;
+
+  max-width:1020px;
+
+  margin:0 auto;
+
+  padding:10px 14px;
+
+  display:grid;
+
+  gap:10px;
+
+  /* Glassy dark card */
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:12px;
+
+  backdrop-filter:blur(10px);
+
+  -webkit-backdrop-filter:blur(10px);
+}
+
+/* ── DESKTOP (≥ 1025px) ── */
+
+@media (min-width:1025px){
+
+  .control-panel{
+
+    /* 3 equal-width buttons  +  2 sliders that fill remaining space */
+    grid-template-columns:
+      repeat(3, minmax(90px,110px))
+      1fr
+      1fr;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 16px;
+  }
+
+  .sequencer{
+
+    /* square constraint handled by aspect-ratio — no height override needed */
+    width: min(96vw, calc(100vh - 188px), 900px);
+  }
+}
+
+/* ── TABLET (769 – 1024px) ── */
+
+@media (min-width:769px) and (max-width:1024px){
+
+  .control-panel{
+
+    grid-template-columns:repeat(5, 1fr);
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 14px;
+  }
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.control-btn{
+
+  height:46px;
+
+  border:1.5px solid rgba(255,255,255,0.12);
+
+  border-radius:8px;
+
+  background:rgba(255,255,255,0.08);
+
+  color:#e8e8e8;
+
+  font-family:"Space Mono",monospace;
+
+  font-size:13px;
+
+  font-weight:700;
+
+  letter-spacing:2px;
+
+  cursor:pointer;
+
+  transition:
+    background 0.2s ease,
+    transform  0.15s ease,
+    box-shadow 0.2s ease,
+    color      0.2s ease;
+
+  white-space:nowrap;
+}
+
+.control-btn:hover{
+
+  background:rgba(255,255,255,0.15);
+
+  transform:translateY(-2px);
+
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+
+  color:#fff;
+}
+
+.control-btn:active{
+
+  transform:scale(0.96) translateY(0);
+
+  box-shadow:none;
+}
+
+/* ── Play button ── */
+
+.play-btn{
+
+  background:#b5fc27;
+
+  color:#0a1200;
+
+  border-color:#b5fc27;
+
+  box-shadow:0 0 14px rgba(181,252,39,0.28);
+}
+
+.play-btn:hover{
+
+  background:#c6ff40;
+
+  color:#000;
+
+  box-shadow:0 0 22px rgba(181,252,39,0.5);
+}
+
+.play-btn.playing{
+
+  background:#ff3b3b;
+
+  color:#1a0505;
+
+  border-color:#ff3b3b;
+
+  box-shadow:0 0 14px rgba(255,59,59,0.3);
+
+  border-radius:8px;
+
+  font-size:13px;
+}
+
+.play-btn.playing:hover{
+
+  background:#ff5252;
+
+  color:#000;
+
+  border-color:#ff5252;
+
+  box-shadow:0 0 22px rgba(255,59,59,0.5);
+}
+
+/* =========================
+   SLIDERS
+   ========================= */
+
+.slider-container{
+
+  height:46px;
+
+  background:rgba(255,255,255,0.06);
+
+  border:1.5px solid rgba(255,255,255,0.1);
+
+  border-radius:8px;
+
+  padding:6px 12px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:space-between;
+
+  align-items:stretch;
+
+  transition:background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slider-container:hover{
+
+  background:rgba(255,255,255,0.1);
+
+  box-shadow:0 4px 14px rgba(0,0,0,0.3);
+}
+
+.slider-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  color:rgba(255,255,255,0.55);
+
+  font-weight:700;
+
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+}
+
+.slider-value{
+
+  color:#b5fc27;
+
+  font-size:11px;
+
+  letter-spacing:1px;
+}
+
+/* Custom range slider — WebKit */
+
+.slider{
+
+  width:100%;
+
+  appearance:none;
+
+  -webkit-appearance:none;
+
+  height:5px;
+
+  border-radius:999px;
+
+  /* accent fill via JS custom property */
+  background:linear-gradient(
+    to right,
+    #b5fc27 0%,
+    #b5fc27 var(--pct, 50%),
+    rgba(255,255,255,0.15) var(--pct, 50%),
+    rgba(255,255,255,0.15) 100%
+  );
+
+  margin:0;
+
+  outline:none;
+
+  cursor:pointer;
+}
+
+.slider::-webkit-slider-runnable-track{
+
+  height:5px;
+
+  border-radius:999px;
+
+  background:transparent;
+}
+
+.slider::-webkit-slider-thumb{
+
+  -webkit-appearance:none;
+
+  appearance:none;
+
+  /* slim vertical bar — DAW-style handle */
+  width:4px;
+
+  height:20px;
+
+  border-radius:999px;
+
+  background:#b5fc27;
+
+  border:none;
+
+  box-shadow:none;
+
+  cursor:pointer;
+
+  transition:transform 0.15s ease, background 0.15s ease;
+
+  /* vertically center the bar on the 5px track */
+  margin-top: -7.5px;
+}
+
+.slider::-webkit-slider-thumb:hover{
+
+  transform:scaleY(1.2);
+
+  background:#c6ff40;
+}
+
+/* Custom range slider — Firefox */
+
+.slider::-moz-range-track{
+
+  height:5px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,0.15);
+
+  border:none;
+}
+
+.slider::-moz-range-progress{
+
+  height:5px;
+
+  border-radius:999px;
+
+  background:#b5fc27;
+}
+
+.slider::-moz-range-thumb{
+
+  width:4px;
+
+  height:20px;
+
+  border-radius:999px;
+
+  background:#b5fc27;
+
+  border:none;
+
+  box-shadow:none;
+
+  cursor:pointer;
+}
+
+/* =========================
+   SEQUENCER AREA
+   ========================= */
+
+.sequencer-wrapper{
+
+  flex:1;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  padding:12px;
+}
+
+.sequencer{
+
+  /*
+   * Always a perfect square.
+   * Size = the smaller of:
+   *   - 96% of viewport width
+   *   - viewport height minus the fixed chrome above (header + controls + padding)
+   *   - hard cap 900px
+   * aspect-ratio:1 keeps width === height no matter which constraint wins.
+   */
+  width: min(96vw, calc(100vh - 200px), 900px);
+
+  aspect-ratio: 1 / 1;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(8,1fr);
+
+  gap:2px;
+}
+
+/* =========================
+   NOTE CELLS
+   ========================= */
+
+.note{
+
+  border:none;
+
+  border-radius:3px;
+
+  background:
+    rgb(240,240,240);
+
+  color:black;
+
+  text-transform:uppercase;
+
+  font-size:12px;
+
+  letter-spacing:2px;
+
+  cursor:pointer;
+
+  transition:
+    all .18s ease;
+}
+
+.note:hover{
+
+  transform:scale(1.02);
+}
+
+/* SELECTED */
+
+.note-is-active{
+
+  background:white;
+
+  border-radius:52px;
+
+  font-weight:700;
+}
+
+/* PLAYING */
+
+.playing{
+
+  background:#b5fc27;
+
+  color:black;
+
+  border-radius:
+    3px
+    3px
+    52px
+    52px;
+
+  font-size:22px;
+
+  font-weight:700;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer{
+
+  width:100%;
+
+  text-align:center;
+
+  padding:10px;
+
+  color:
+    rgb(120,120,120);
+
+  font-size:12px;
+
+  letter-spacing:2px;
+}
+
+/* =========================
+   MEDIUM/TABLET ADJUSTMENTS
+   ========================= */
+
+@media (min-width:769px) and (max-width:1024px){
+
+  .control-btn{
+
+    height:42px;
+
+    font-size:12px;
+  }
+
+  .slider-container{
+
+    height:42px;
+  }
+
+  .sequencer{
+
+    width: min(96vw, calc(100vh - 200px), 900px);
+  }
+
+  .note{
+
+    font-size:11px;
+  }
+}
+
+/* =========================
+   MOBILE  (≤ 768px)
+   ========================= */
+
+@media (max-width:768px){
+
+  .app-header{
+
+    padding:14px 12px 8px;
+  }
+
+  .logo{
+
+    font-size:22px;
+
+    letter-spacing:4px;
+  }
+
+  /*
+   * Layout:
+   *  Row 1 → 3 equal buttons (each 1/3 width)
+   *  Row 2 → 2 sliders side-by-side
+   */
+  .control-panel{
+
+    grid-template-columns:repeat(3, 1fr);
+
+    gap:8px;
+
+    padding:8px 10px;
+  }
+
+  /* All 3 buttons sit naturally in the 3-col row */
+  .control-btn{
+
+    grid-column:span 1;
+
+    height:40px;
+
+    font-size:11px;
+
+    letter-spacing:1.5px;
+
+    border-radius:7px;
+  }
+
+  /* Each slider takes half the row */
+  .slider-container{
+
+    grid-column:span 1; /* overridden below to span 1.5 cols via hack */
+
+    height:44px;
+
+    border-radius:7px;
+  }
+
+  /*
+   * Make exactly 2 sliders fill the second row.
+   * Use a 6-col sub-layout only for the slider row:
+   * re-declare the grid as 6 cols and span each slider 3.
+   */
+  .control-panel{
+
+    grid-template-columns:repeat(6, 1fr);
+  }
+
+  .control-btn{
+
+    grid-column:span 2;   /* 3 × span-2  = 6 cols = full row */
+  }
+
+  .slider-container{
+
+    grid-column:span 3;   /* 2 × span-3  = 6 cols = full row */
+  }
+
+  .sequencer-wrapper{
+
+    padding:0;
+  }
+
+  .sequencer{
+
+    width: min(100vw, calc(100vh - 250px));
+
+    border-radius:0;
+
+    gap:1px;
+  }
+
+  .note{
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+    border-radius:1px;
+  }
+
+  .playing{
+
+    font-size:18px;
+  }
+
+  .footer{
+
+    display:none;
+  }
+}
+
+/* =========================
+   EXTRA-SMALL  (≤ 400px)
+   ========================= */
+
+@media (max-width:400px){
+
+  .logo{
+
+    font-size:18px;
+
+    letter-spacing:3px;
+  }
+
+  .control-btn{
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+    height:36px;
+  }
+
+  .slider-container{
+
+    height:40px;
+  }
+
+  .sequencer{
+
+    width: min(90vw, calc(100vh - 255px), 500px);
+  }
+}
